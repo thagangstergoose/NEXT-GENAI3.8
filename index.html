@@ -1,0 +1,394 @@
+
+черен мангал <mngpesho@gmail.com>
+19:43 (преди 0 минути)
+до boborobo979
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>НекстДжен ИИ</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-glow-a: rgba(255, 255, 255, 0.06);
+      --bg-glow-b: rgba(255, 255, 255, 0.035);
+      --glass: rgba(26, 29, 35, 0.72);
+      --glass-elevated: rgba(34, 38, 46, 0.86);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --text: #f5f6f8;
+      --muted: rgba(245, 246, 248, 0.64);
+      --white: #ffffff;
+      --white-text: #101216;
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, var(--bg-glow-a), transparent 44%),
+        radial-gradient(circle at 84% 78%, var(--bg-glow-b), transparent 52%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 72px 20px 120px;
+    }
+
+    .hero-panel {
+      padding: 36px;
+      border-radius: 24px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    main h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4.5vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+
+    main p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    #chat-toggle {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--glass-elevated);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    #chat-toggle:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    #chat-box {
+      display: none;
+      position: fixed;
+      right: 20px;
+      bottom: 76px;
+      width: min(380px, calc(100vw - 32px));
+      height: 480px;
+      flex-direction: column;
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    #chat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--white);
+    }
+
+    #chat-header button {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    #chat-header button:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border);
+    }
+
+    #chat-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+
+    .msg {
+      padding: 10px 13px;
+      border-radius: 15px;
+      max-width: 85%;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--white);
+      color: var(--white-text);
+      font-weight: 500;
+      border-bottom-right-radius: 5px;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 5px;
+    }
+
+    #chat-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-top: 1px solid var(--border);
+    }
+
+    #chat-input {
+      flex: 1 1 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 17, 21, 0.68);
+      color: var(--white);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    #chat-input::placeholder {
+      color: var(--muted);
+    }
+
+    #chat-input:focus {
+      border-color: var(--border-strong);
+      background: rgba(15, 17, 21, 0.92);
+    }
+
+    #chat-form button {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--white-text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    #chat-form button[type="submit"]:hover {
+      background: #e6e8ec;
+    }
+
+    #voice-assistant-btn {
+      background: rgba(255, 255, 255, 0.07) !important;
+      color: var(--white) !important;
+      border-color: var(--border) !important;
+    }
+
+    #voice-assistant-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.15) !important;
+      border-color: var(--border-strong) !important;
+    }
+
+    #voice-assistant-btn.is-listening {
+      background: rgba(255, 255, 255, 0.24) !important;
+      border-color: var(--white) !important;
+    }
+
+    #voice-assistant-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero-panel">
+      <span class="hero-kicker">Минималистичен интерфейс</span>
+      <h1>НекстДжен ИИ</h1>
+      <p>Добре дошли в уебсайта на НекстДжен ИИ.</p>
+    </section>
+  </main>
+
+  <button id="chat-toggle" type="button" onclick="toggleChat()">💬 Чат</button>
+
+  <div id="chat-box">
+    <div id="chat-header">
+      <span>На Боби ИИ асистента</span>
+      <button type="button" onclick="toggleChat()" aria-label="Затвори">×</button>
+    </div>
+    <div id="chat-messages">
+      <div class="msg bot">Здравей! Аз съм ИИ асистентът на НекстДжен ИИ. С какво мога да ти помогна?</div>
+    </div>
+    <form id="chat-form" onsubmit="sendMessage(event)">
+      <input id="chat-input" type="text" placeholder="Напиши съобщение..." autocomplete="off" required />
+      <button type="submit">Изпрати</button>
+      <button id="voice-assistant-btn" type="button">Говори с асистента</button>
+    </form>
+  </div>
+
+  <script>
+    const API_URL = "https://next-genworker.anaa-ivanova.workers.dev/";
+    const chatbox = document.getElementById("chat-box");
+    const messages = document.getElementById("chat-messages");
+    const input = document.getElementById("chat-input");
+    const voiceBtn = document.getElementById("voice-assistant-btn");
+
+    function toggleChat() {
+      if (!chatbox) return;
+      chatbox.style.display = chatbox.style.display === "flex" ? "none" : "flex";
+      if (chatbox.style.display === "flex" && input) {
+        input.focus();
+      }
+    }
+
+    function addMsg(text, sender) {
+      if (!messages) return null;
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+      return div;
+    }
+
+    async function sendPrompt(text) {
+      const cleanText = (text || "").trim();
+      if (!cleanText) return;
+
+      addMsg(cleanText, "user");
+      const loading = addMsg("Пиша...", "bot");
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: cleanText })
+        });
+        const data = await res.json();
+
+        const reply =
+          data?.reply ||
+          data?.candidates?.[0]?.content?.parts?.[0]?.text ||
+          data?.error?.message ||
+          "Възникна грешка при отговора от асистента.";
+
+        if (loading) loading.textContent = reply;
+      } catch (err) {
+        if (loading) loading.textContent = "Грешка при връзката с асистента.";
+      }
+    }
+
+    async function sendMessage(e) {
+      if (e) e.preventDefault();
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      await sendPrompt(text);
+    }
+
+    const SpeechRecognition =
+      window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (voiceBtn) {
+      if (!SpeechRecognition) {
+        voiceBtn.disabled = true;
+        voiceBtn.title = "Гласовото разпознаване не се поддържа в този браузър.";
+      } else {
+        const recognition = new SpeechRecognition();
+        recognition.lang = "bg-BG";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        let listening = false;
+
+        voiceBtn.addEventListener("click", () => {
+          if (listening) {
+            recognition.stop();
+            return;
+          }
+          listening = true;
+          voiceBtn.classList.add("is-listening");
+          voiceBtn.textContent = "Слушам...";
+          recognition.start();
+        });
+
+        recognition.addEventListener("result", async (event) => {
+          const transcript = event.results?.[0]?.[0]?.transcript || "";
+          if (input) input.value = transcript;
+          await sendPrompt(transcript);
+        });
+
+        recognition.addEventListener("error", () => {
+          addMsg("Не успях да разпозная гласа. Опитай отново.", "bot");
+        });
+
+        recognition.addEventListener("end", () => {
+          listening = false;
+          voiceBtn.classList.remove("is-listening");
+          voiceBtn.textContent = "Говори с асистента";
+        });
+      }
+    }
+  </script>
+</body>
+</html>
