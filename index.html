@@ -7,17 +7,14 @@
   <style>
     :root {
       --bg: #0f1115;
-      --bg-glow-a: rgba(255, 255, 255, 0.06);
-      --bg-glow-b: rgba(255, 255, 255, 0.035);
-      --glass: rgba(26, 29, 35, 0.72);
-      --glass-elevated: rgba(34, 38, 46, 0.86);
+      --glass: rgba(26, 29, 35, 0.74);
       --border: rgba(255, 255, 255, 0.12);
       --border-strong: rgba(255, 255, 255, 0.24);
       --text: #f5f6f8;
-      --muted: rgba(245, 246, 248, 0.64);
+      --muted: rgba(245, 246, 248, 0.65);
       --white: #ffffff;
       --white-text: #101216;
-      --shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -26,91 +23,54 @@
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 18% 12%, var(--bg-glow-a), transparent 44%),
-        radial-gradient(circle at 84% 78%, var(--bg-glow-b), transparent 52%),
+        radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.06), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.035), transparent 50%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
     }
 
     main {
       max-width: 840px;
       margin: 0 auto;
-      padding: 72px 20px 120px;
+      padding: 48px 20px 64px;
     }
 
-    .hero-panel {
-      padding: 36px;
-      border-radius: 24px;
+    .intro {
+      padding: 28px 32px;
+      border-radius: 22px;
       background: var(--glass);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
+      margin-bottom: 24px;
     }
 
-    .hero-kicker {
-      display: inline-block;
-      margin-bottom: 12px;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    main h1 {
-      margin: 0 0 10px;
-      font-size: clamp(30px, 4.5vw, 44px);
-      font-weight: 600;
-      letter-spacing: -0.03em;
+    .intro h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 40px);
       color: var(--white);
+      letter-spacing: -0.025em;
     }
 
-    main p {
+    .intro p {
       margin: 0;
       font-size: 16px;
-      line-height: 1.65;
+      line-height: 1.6;
       color: var(--muted);
-    }
-
-    #chat-toggle {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--glass-elevated);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      color: var(--white);
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-    }
-
-    #chat-toggle:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.36);
     }
 
     #chat-box {
-      display: none;
-      position: fixed;
-      right: 20px;
-      bottom: 76px;
-      width: min(380px, calc(100vw - 32px));
-      height: 480px;
+      display: flex;
+      width: 100%;
+      height: min(620px, 72vh);
       flex-direction: column;
       background: var(--glass);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border);
       border-radius: 22px;
       overflow: hidden;
@@ -121,50 +81,31 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 16px;
+      padding: 16px 20px;
       background: rgba(255, 255, 255, 0.03);
       border-bottom: 1px solid var(--border);
       font-weight: 600;
-      font-size: 14px;
+      font-size: 15px;
       color: var(--white);
-    }
-
-    #chat-header button {
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid transparent;
-      font-size: 18px;
-      line-height: 1;
-      cursor: pointer;
-      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    #chat-header button:hover {
-      color: var(--white);
-      background: rgba(255, 255, 255, 0.08);
-      border-color: var(--border);
     }
 
     #chat-messages {
       flex: 1;
-      padding: 14px;
+      padding: 20px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       scrollbar-width: thin;
       scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
     }
 
     .msg {
-      padding: 10px 13px;
-      border-radius: 15px;
-      max-width: 85%;
+      padding: 11px 15px;
+      border-radius: 16px;
+      max-width: 82%;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -188,22 +129,21 @@
     #chat-form {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      padding: 12px;
+      gap: 10px;
+      padding: 16px;
       background: rgba(255, 255, 255, 0.03);
       border-top: 1px solid var(--border);
     }
 
     #chat-input {
       flex: 1 1 100%;
-      padding: 10px 13px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: rgba(15, 17, 21, 0.68);
+      background: rgba(15, 17, 21, 0.72);
       color: var(--white);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     #chat-input::placeholder {
@@ -216,16 +156,13 @@
     }
 
     #chat-form button {
-      flex: 1;
-      padding: 9px 12px;
+      padding: 10px 16px;
       border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--white);
       color: var(--white-text);
-      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
 
     #chat-form button[type="submit"]:hover {
@@ -233,13 +170,13 @@
     }
 
     #voice-assistant-btn {
-      background: rgba(255, 255, 255, 0.07) !important;
+      background: rgba(255, 255, 255, 0.08) !important;
       color: var(--white) !important;
       border-color: var(--border) !important;
     }
 
     #voice-assistant-btn:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.15) !important;
+      background: rgba(255, 255, 255, 0.16) !important;
       border-color: var(--border-strong) !important;
     }
 
@@ -256,29 +193,25 @@
 </head>
 <body>
   <main>
-    <section class="hero-panel">
-      <span class="hero-kicker">Използва Gemini flash 3.8</span>
+    <section class="intro">
       <h1>НекстДжен ИИ</h1>
       <p>Добре дошли в уебсайта на НекстДжен ИИ.</p>
     </section>
+
+    <div id="chat-box">
+      <div id="chat-header">
+        <span>На Боби ИИ асистента</span>
+      </div>
+      <div id="chat-messages">
+        <div class="msg bot">Здравей! Аз съм ИИ асистентът на НекстДжен ИИ. С какво мога да ти помогна?</div>
+      </div>
+      <form id="chat-form" onsubmit="sendMessage(event)">
+        <input id="chat-input" type="text" placeholder="Напиши съобщение..." autocomplete="off" required />
+        <button type="submit">Изпрати</button>
+        <button id="voice-assistant-btn" type="button">Говори с асистента</button>
+      </form>
+    </div>
   </main>
-
-  <button id="chat-toggle" type="button" onclick="toggleChat()">💬 Чат</button>
-
-  <div id="chat-box">
-    <div id="chat-header">
-      <span>На Боби ИИ асистента</span>
-      <button type="button" onclick="toggleChat()" aria-label="Затвори">×</button>
-    </div>
-    <div id="chat-messages">
-      <div class="msg bot">Здравей! Аз съм ИИ асистентът на НекстДжен ИИ. С какво мога да ти помогна?</div>
-    </div>
-    <form id="chat-form" onsubmit="sendMessage(event)">
-      <input id="chat-input" type="text" placeholder="Напиши съобщение..." autocomplete="off" required />
-      <button type="submit">Изпрати</button>
-      <button id="voice-assistant-btn" type="button">Говори с асистента</button>
-    </form>
-  </div>
 
   <script>
     const API_URL = "https://next-genworker.anaa-ivanova.workers.dev/";
@@ -286,8 +219,7 @@
     const messages = document.getElementById("chat-messages");
     const input = document.getElementById("chat-input");
     const voiceBtn = document.getElementById("voice-assistant-btn");
-
-    function toggleChat() {
+        function toggleChat() {
       if (!chatbox) return;
       chatbox.style.display = chatbox.style.display === "flex" ? "none" : "flex";
       if (chatbox.style.display === "flex" && input) {
